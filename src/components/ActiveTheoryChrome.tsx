@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { ArrowUpRight, Radio, X } from "lucide-react";
+import { Radio, X } from "lucide-react";
 import { ScrambleText } from "./ScrambleText";
 
 /**
@@ -308,13 +308,11 @@ function WireframeGlobe3D() {
 interface SystemContactOverlayProps {
   open: boolean;
   onClose: () => void;
-  onOpenGeminiModal: () => void;
 }
 
 export function SystemContactOverlay({
   open,
   onClose,
-  onOpenGeminiModal,
 }: SystemContactOverlayProps) {
   return (
     <AnimatePresence>
@@ -381,24 +379,6 @@ export function SystemContactOverlay({
             >
               FLOWFORGE<span className="font-editorial italic font-normal text-[#d2ff00]">@DARKSYNC.OS</span>
             </motion.h2>
-
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25 }}
-              className="mt-6 flex flex-wrap items-center justify-center gap-3"
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onOpenGeminiModal();
-                }}
-                className="t-btn-press inline-flex items-center gap-2 rounded-full bg-[#d2ff00] px-6 py-2.5 font-mono-tech text-xs font-bold uppercase tracking-widest text-[#111111]"
-              >
-                Configure Gemini 2.5 Flash <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </motion.div>
           </div>
 
           {/* Bottom Bar: Links Left + [ MOBILE SYNC ] QR Code Right */}

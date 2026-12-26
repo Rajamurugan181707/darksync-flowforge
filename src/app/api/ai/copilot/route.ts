@@ -16,7 +16,7 @@ function buildDeterministicFallback(prompt: string): string {
   const topOrder = snap.replenishmentOrders[0];
 
   const lines: string[] = [
-    `**DarkSync Algorithmic Operations Brief** *(Local Engine — add your Gemini API key in Settings or Vercel Env for live Gemini 2.5 Flash reasoning)*`,
+    `**DarkSync Algorithmic Operations Brief** *(Local Engine)*`,
     "",
     `- **Network Health**: ${snap.kpis.avgFillRatePct}% average fill rate across ${snap.darkStores.length} dark stores (${snap.kpis.totalGhostUnitsDetected} ghost units isolated, ₹${snap.kpis.revenueProtectedInr.toLocaleString("en-IN")} revenue at risk).`,
   ];
@@ -90,10 +90,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Resolve Gemini API key (Server env var OR user-supplied BYOK header)
-    const headerKey = req.headers.get("x-gemini-api-key")?.trim();
-    const envKey = process.env.GEMINI_API_KEY?.trim();
-    const apiKey = headerKey || envKey || "";
+    // 3. Server-side Gemini key only
+    const apiKey = process.env.GEMINI_API_KEY?.trim() || "";
 
     const snap = darkSyncStore.getSnapshot();
     const contextSummary = {
@@ -177,7 +175,7 @@ export async function POST(req: NextRequest) {
       const errBody = await geminiResp.text().catch(() => "");
       const statusMsg =
         geminiResp.status === 400 || geminiResp.status === 403
-          ? "Gemini API key was rejected or invalid. Falling back to DarkSync Local Engine."
+          ? "Live model unavailable. Falling back to DarkSync Local Engine."
           : `Gemini API returned HTTP ${geminiResp.status}. Falling back to DarkSync Local Engine.`;
       return NextResponse.json({
         ok: true,

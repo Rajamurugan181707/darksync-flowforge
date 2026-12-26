@@ -20,7 +20,6 @@ import {
   Database,
   Flame,
   Globe,
-  KeyRound,
   Layers,
   Lock,
   Radar,
@@ -30,7 +29,6 @@ import {
 } from "lucide-react";
 import type { NetworkSnapshot, SecurityAuditEvent } from "@/lib/types";
 import { TiltCard } from "./TiltCard";
-import { GeminiKeyModal } from "./GeminiKeyModal";
 import { GeminiCopilotPanel } from "./GeminiCopilotPanel";
 import { SchemaSecurityView } from "./SchemaSecurityView";
 import { GapInnovationsView } from "./GapInnovationsView";
@@ -128,8 +126,6 @@ export function DarkSyncApp({
   );
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  const [geminiKey, setGeminiKey] = useState<string>("");
-  const [keyModalOpen, setKeyModalOpen] = useState<boolean>(false);
   const [contactOpen, setContactOpen] = useState<boolean>(false);
   const [waveSeconds, setWaveSeconds] = useState<number>(518); // 08:38 next hub wave countdown
 
@@ -150,12 +146,6 @@ export function DarkSyncApp({
   const heroCanvasRotateX = useTransform(heroScroll, [0, 1], [0, 6]);
 
   useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem("darksync_gemini_key");
-      if (saved) setGeminiKey(saved);
-    } catch {
-      // ignore storage restrictions
-    }
     const timer = setInterval(() => {
       setWaveSeconds((prev) => (prev > 1 ? prev - 1 : 600));
     }, 1000);
@@ -180,17 +170,6 @@ export function DarkSyncApp({
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(null), 3400);
-  };
-
-  const handleSaveGeminiKey = (key: string) => {
-    setGeminiKey(key);
-    try {
-      if (key) sessionStorage.setItem("darksync_gemini_key", key);
-      else sessionStorage.removeItem("darksync_gemini_key");
-    } catch {
-      // ignore
-    }
-    showToast(key ? "Gemini 2.5 Flash key activated for this session." : "Session key cleared.");
   };
 
   const runNetworkAction = async (
@@ -228,8 +207,6 @@ export function DarkSyncApp({
       },
     }));
   };
-
-  const hasLiveGemini = Boolean(geminiKey || serverGeminiConfigured);
 
   return (
     <div className="relative min-h-screen bg-tactical-grid text-[#f4f4ee]">
@@ -317,7 +294,7 @@ export function DarkSyncApp({
             })}
           </nav>
 
-          {/* Active Theory Capsule Controls: Audio Waveform + Contact Overlay + Gemini Key */}
+          {/* Active Theory Capsule Controls: Audio Waveform + Contact Overlay */}
           <div className="flex items-center gap-2">
             <AudioWaveformPill />
 
@@ -328,21 +305,6 @@ export function DarkSyncApp({
             >
               <Globe className="h-3.5 w-3.5" />
               <ScrambleText text="CONTACT" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setKeyModalOpen(true)}
-              className={`t-btn-press inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
-                hasLiveGemini
-                  ? "border-[#d2ff00]/50 bg-[#d2ff00]/15 text-[#d2ff00]"
-                  : "border-white/20 bg-white/5 text-white hover:border-[#d2ff00] hover:text-[#d2ff00]"
-              }`}
-            >
-              <KeyRound className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">
-                {hasLiveGemini ? "Gemini Live" : "Gemini Key"}
-              </span>
             </button>
           </div>
         </div>
@@ -600,9 +562,7 @@ export function DarkSyncApp({
                   <ActiveTheoryLabHeader onOpenSecurity={() => switchView("security")} />
 
                   <GeminiCopilotPanel
-                    geminiKey={geminiKey}
                     serverConfigured={serverGeminiConfigured}
-                    onOpenKeyModal={() => setKeyModalOpen(true)}
                     onAuditLogsUpdated={handleAuditLogsUpdated}
                   />
                 </section>
@@ -937,9 +897,7 @@ export function DarkSyncApp({
                 storageMode={storageMode}
               />
               <GeminiCopilotPanel
-                geminiKey={geminiKey}
                 serverConfigured={serverGeminiConfigured}
-                onOpenKeyModal={() => setKeyModalOpen(true)}
                 onAuditLogsUpdated={handleAuditLogsUpdated}
               />
             </motion.div>
@@ -970,15 +928,6 @@ export function DarkSyncApp({
       <SystemContactOverlay
         open={contactOpen}
         onClose={() => setContactOpen(false)}
-        onOpenGeminiModal={() => setKeyModalOpen(true)}
-      />
-
-      <GeminiKeyModal
-        open={keyModalOpen}
-        onClose={() => setKeyModalOpen(false)}
-        apiKey={geminiKey}
-        serverConfigured={serverGeminiConfigured}
-        onSaveKey={handleSaveGeminiKey}
       />
     </div>
   );
