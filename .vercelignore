@@ -1,0 +1,4 @@
+.env*
+*.log
+.next
+node_modules

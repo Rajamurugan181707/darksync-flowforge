@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  /* Lando Norris (OFF+BRAND) Binary Editorial Palette fused with DarkSync */
+  --ln-ink: #111111;
+  --ln-charcoal: #171719;
+  --ln-canvas: #f4f4ee;
+  --ln-lime: #d2ff00;
+  --ln-muted: #71717a;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+
+  /* transitions-dev motion tokens */
+  --t-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-dur-fast: 180ms;
+  --t-dur-med: 340ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ln-ink);
+  color: #f4f4ee;
+}
+
+body {
+  background-color: var(--ln-ink);
+  color: #f4f4ee;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Stark motorsport architectural grid */
+.bg-tactical-grid {
+  background-image:
+    radial-gradient(circle at 14% 8%, rgba(210, 255, 0, 0.08), transparent 36%),
+    radial-gradient(circle at 86% 18%, rgba(210, 255, 0, 0.05), transparent 38%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+/* Smoked Charcoal Glass Panel */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(25, 25, 28, 0.82) 0%,
+    rgba(17, 17, 19, 0.92) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Editorial Warm Off-White Canvas Surface (landonorris.com signature) */
+.editorial-canvas {
+  background-color: var(--ln-canvas);
+  color: var(--ln-ink);
+}
+
+/* Kinetic Marquee */
+@keyframes ln-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ln-marquee {
+  display: flex;
+  width: max-content;
+  animation: ln-marquee 26s linear infinite;
+}
+
+/* transitions-dev: Shimmer thinking text */
+@keyframes t-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.t-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    rgba(161, 161, 170, 0.55) 0%,
+    #d2ff00 45%,
+    #ffffff 50%,
+    #d2ff00 55%,
+    rgba(161, 161, 170, 0.55) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: t-shimmer 2.2s linear infinite;
+}
+
+.t-btn-press {
+  transition:
+    transform var(--t-dur-fast) var(--t-ease-spring),
+    background-color var(--t-dur-fast) ease,
+    border-color var(--t-dur-fast) ease,
+    box-shadow var(--t-dur-fast) ease;
+}
+
+.t-btn-press:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+.t-btn-press:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ln-lime);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ln-marquee,
+  .t-shimmer-text {
+    animation: none;
+  }
+  .t-shimmer-text {
+    color: #d4d4d8;
+    background: none;
+  }
+  .t-btn-press:hover:not(:disabled),
+  .t-btn-press:active:not(:disabled) {
+    transform: none;
+  }
+}
