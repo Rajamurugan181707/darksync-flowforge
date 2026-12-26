@@ -8,7 +8,6 @@ import {
   useScroll,
   useSpring,
   useTransform,
-  useVelocity,
 } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, Flame, Layers, Radio } from "lucide-react";
 import type { DarkStore } from "@/lib/types";
@@ -58,21 +57,9 @@ export function PodCarousel3D({
     mass: 0.5,
   });
 
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVel = useSpring(scrollVelocity, { stiffness: 240, damping: 32 });
 
   // Horizontal right-to-left scrub across the 6 Bengaluru Pods
   const x = useTransform(smoothProgress, [0, 1], ["4%", "-56%"]);
-  // Velocity-coupled 3D yaw & RGB chromatic ghosting
-  const cardRotateY = useTransform(smoothVel, [-2400, 0, 2400], [11, 0, -11]);
-  const cardSkewX = useTransform(smoothVel, [-2400, 0, 2400], [-3.2, 0, 3.2]);
-  const rgbGhost = useTransform(smoothVel, [-2400, 0, 2400], [-5, 0, 5]);
-  const titleShadow = useTransform(rgbGhost, (v) =>
-    Math.abs(v) > 0.4
-      ? `${v.toFixed(1)}px 0 0 rgba(34,211,238,0.75), ${(-v).toFixed(1)}px 0 0 rgba(210,255,0,0.75)`
-      : "0 0 0 transparent"
-  );
 
   // Close case study modal on Escape
   useEffect(() => {
@@ -132,8 +119,6 @@ export function PodCarousel3D({
                   <motion.article
                     key={store.id}
                     style={{
-                      rotateY: cardRotateY,
-                      skewX: cardSkewX,
                       transformStyle: "preserve-3d",
                     }}
                     whileHover={{
@@ -186,7 +171,7 @@ export function PodCarousel3D({
                         {store.zone}
                       </p>
                       <motion.h3
-                        style={{ textShadow: titleShadow }}
+                       
                         className="mt-1.5 font-display text-2xl font-bold leading-tight text-white transition-colors group-hover:text-[#d2ff00]"
                       >
                         {store.name}

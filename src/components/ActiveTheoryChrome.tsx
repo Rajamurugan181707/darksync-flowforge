@@ -55,6 +55,7 @@ export function SpecularCursorTrail() {
       lastY = e.clientY;
       points.push({ x: e.clientX, y: e.clientY, age: 0, vx, vy });
       if (points.length > 26) points.shift();
+      if (!rafId) rafId = requestAnimationFrame(render);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
@@ -93,10 +94,9 @@ export function SpecularCursorTrail() {
         ctx.restore();
       }
 
-      rafId = requestAnimationFrame(render);
+      rafId = points.length ? requestAnimationFrame(render) : 0;
     };
 
-    rafId = requestAnimationFrame(render);
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);

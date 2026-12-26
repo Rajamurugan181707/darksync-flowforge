@@ -1,5 +1,6 @@
 "use client";
 
+import { useInView } from "framer-motion";
 import React, { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
@@ -383,13 +384,18 @@ export function SupplyNetwork3D({
     [darkStores]
   );
 
+  const boxRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(boxRef);
+
   return (
     <div
+      ref={boxRef}
       className={`relative w-full overflow-hidden rounded-3xl border border-amber-500/20 bg-[#0b0b0e] shadow-2xl shadow-black/70 ${heightClass}`}
     >
       <Canvas
+        frameloop={inView ? "always" : "never"}
         shadows="percentage"
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 4.9, 8.4], fov: 42 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >

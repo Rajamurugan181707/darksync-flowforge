@@ -4,7 +4,7 @@ import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sparkles } from "@react-three/drei";
-import { motion, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Flame, Timer } from "lucide-react";
 import type { NetworkSnapshot } from "@/lib/types";
 import { DarkSyncLogo } from "./DarkSyncLogo";
@@ -253,16 +253,7 @@ export function ActiveTheoryHero({
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -72]);
   const scrollPromptOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
 
-  // Velocity-coupled RGB chromatic aberration on hero typography
-  const { scrollY } = useScroll();
-  const velocity = useVelocity(scrollY);
-  const smoothVel = useSpring(velocity, { stiffness: 260, damping: 32 });
-  const rgbShift = useTransform(smoothVel, [-2400, 0, 2400], [-6, 0, 6]);
-  const textShadow = useTransform(rgbShift, (v) =>
-    Math.abs(v) > 0.35
-      ? `${v.toFixed(1)}px 0 0 rgba(34, 211, 238, 0.65), ${(-v).toFixed(1)}px 0 0 rgba(210, 255, 0, 0.65)`
-      : "0 0 0 transparent"
-  );
+  const inView = useInView(sectionRef);
 
   return (
     <section
@@ -272,6 +263,7 @@ export function ActiveTheoryHero({
       {/* Full-Viewport 100vw WebGL GLSL Fluid Shader + Emblem + Figure-8 Stage */}
       <div className="absolute inset-0 z-0">
         <Canvas
+          frameloop={inView ? "always" : "never"}
           dpr={[1, 1.75]}
           camera={{ position: [0, 0, 5.4], fov: 46 }}
           gl={{ antialias: true, powerPreference: "high-performance" }}
@@ -330,7 +322,6 @@ export function ActiveTheoryHero({
               initial={{ y: "100%", opacity: 0 }}
               animate={{ y: "0%", opacity: 1 }}
               transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              style={{ textShadow }}
               className="font-display text-5xl font-bold uppercase leading-[0.94] tracking-[-0.04em] text-[#f4f4ee] sm:text-7xl lg:text-[6rem]"
             >
               DARK

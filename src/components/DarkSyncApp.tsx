@@ -351,7 +351,7 @@ export function DarkSyncApp({
               />
 
               {/* INTERACTIVE 3D INDUSTRIAL SUPPLY NETWORK STAGE */}
-              <ScrollVelocitySection maxSkew={1.8}>
+              <ScrollVelocitySection>
               <section ref={heroRef} className="space-y-5">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <motion.div style={{ y: heroTextY }}>
@@ -410,7 +410,7 @@ export function DarkSyncApp({
               </div>
 
               {/* ACT 2: LANDO NORRIS SIGNATURE WARM OFF-WHITE EDITORIAL CANVAS ("ON-FLOOR / OFF-FLOOR") */}
-              <ScrollVelocitySection maxSkew={2.2}>
+              <ScrollVelocitySection>
               <section className="editorial-canvas overflow-hidden rounded-[2rem] p-6 shadow-2xl sm:p-10 lg:p-12">
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-8">
                   <div>
@@ -549,7 +549,7 @@ export function DarkSyncApp({
               />
 
               {/* ACT 3.5: HARMONIA27 · TRACK 04 FLOWFORGE — 10 SURE-SHOT WINNING IDEAS */}
-              <ScrollVelocitySection maxSkew={2.2}>
+              <ScrollVelocitySection>
                 <FlowForgeIdeasSection
                   onLaunchTwin={() => switchView("twin")}
                   onLaunchInnovations={() => switchView("gaps")}
@@ -557,7 +557,7 @@ export function DarkSyncApp({
               </ScrollVelocitySection>
 
               {/* ACT 4 & 5: ACTIVE THEORY // THE LAB -> HEX WALL + GEMINI AI COPILOT */}
-              <ScrollVelocitySection maxSkew={1.8}>
+              <ScrollVelocitySection>
                 <section className="space-y-5">
                   <ActiveTheoryLabHeader onOpenSecurity={() => switchView("security")} />
 

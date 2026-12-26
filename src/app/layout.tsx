@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "DarkSync — Quick-Commerce Ghost Inventory & Replenishment Intelligence",
@@ -29,6 +30,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen antialiased selection:bg-[#d2ff00] selection:text-[#111111]">
+        <SmoothScroll />
         {children}
       </body>
     </html>

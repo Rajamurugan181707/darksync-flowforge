@@ -17,7 +17,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--ln-ink);
   color: #f4f4ee;
 }
@@ -137,9 +136,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .animate-ln-marquee,
   .t-shimmer-text {
     animation: none;
