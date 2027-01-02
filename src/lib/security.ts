@@ -124,10 +124,10 @@ export function sanitizeLlmOutput(raw: string): {
   redacted: boolean;
 } {
   let redacted = false;
-  let cleaned = raw
-    // Strip script/iframe tags (LLM02)
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "[REMOVED_SCRIPT]")
-    .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, "[REMOVED_IFRAME]");
+  let cleaned = raw.replace(/[<>]/g, (ch) => (ch === "<" ? "&lt;" : "&gt;"));
+  if (cleaned !== raw) {
+    redacted = true;
+  }
 
   // Scrub Google/Gemini API keys (AIza...) and generic secret tokens (LLM06)
   const secretRegex = /(AIza[0-9A-Za-z\-_]{20,}|sk-[0-9A-Za-z]{20,}|Bearer\s+[0-9A-Za-z\-_.]{20,})/g;
